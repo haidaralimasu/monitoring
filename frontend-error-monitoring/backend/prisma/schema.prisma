@@ -1,0 +1,23 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+model FrontendError {
+  id           String   @id @default(uuid())
+  message      String
+  stackTrace   String?  @db.Text
+  pageUrl      String
+  source       String?  // js_error | unhandled_rejection | wallet_error | async_error | 404
+  browser      String?
+  device       String?
+  os           String?
+  userAgent    String?  @db.Text
+  fingerprint  String
+  occurrence   Int      @default(1)
+  firstSeenAt  DateTime @default(now())
+  lastSeenAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([fingerprint])
+  @@index([createdAt])
+  @@index([lastSeenAt])
+}
